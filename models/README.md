@@ -9,5 +9,6 @@ These are Stable Diffusion 1.5 LoRA adapter weights, not full base models. The b
 | SFHQ general style | 500, 1000, 1500, 2000 steps | Working candidates |
 | Zynema doctor character (7-image pilot) | 50, 100, 150, 200 steps | Working candidates |
 | Zynema doctor character (10-image pilot) | 50, 100, 150, 200 steps | Working candidates |
+| Zynema doctor character (12-image pilot) | 50, 100, 150, 200, 250, 300 steps | Working candidates |
 
-The 10-image pilot's step 100 checkpoint was the strongest provisional identity result in the current visual comparison; it remains `_W` until explicitly finalized.
+The 12-image pilot's step 100 checkpoint is currently the most promising working candidate, but no adapter has been finalized. Keep candidates ending in `_W` until an adapter is explicitly selected as final.
