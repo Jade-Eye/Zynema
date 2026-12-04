@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "sfhq-t2i",
+      "name": "SFHQ-T2I: Synthetic Faces from Text-to-Image Models",
+      "provider": "Kaggle",
+      "kaggle_slug": "selfishgene/sfhq-t2i-synthetic-faces-from-text-2-image-models",
+      "url": "https://www.kaggle.com/datasets/selfishgene/sfhq-t2i-synthetic-faces-from-text-2-image-models",
+      "project_stage": 1,
+      "status": "selected_candidate",
+      "downloaded": true,
+      "local_path": "D:\\Mohit\\Training Datasets\\archive.zip",
+      "local_archive_name": "archive.zip",
+      "local_archive_size_bytes": 24415647715,
+      "archive_contents_verified": false,
+      "license": "MIT (as listed on the Kaggle dataset page)",
+      "contents": {
+        "image_count": 122726,
+        "image_resolution": "1024x1024",
+        "metadata_file": "SFHQ_T2I_dataset.csv",
+        "metadata_fields": ["prompt", "model", "seed"]
+      },
+      "source_lineage": ["Flux1 Pro", "Flux1 Dev", "Flux1 Schnell", "SDXL", "DALL-E 3"],
+      "intended_use": [
+        "Stage 1 prompt and appearance-attribute experiments",
+        "Evaluate an image-generation pipeline on diverse synthetic faces"
+      ],
+      "limitations": [
+        "Contains diverse faces, not repeated views of one continuing character",
+        "Does not include character biographies or voice recordings",
+        "Check upstream image-generator terms before redistributing derived data, outputs, or trained weights"
+      ],
+      "added_on": "2026-12-01"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zynema.local/schemas/dataset-record.schema.json",
+  "title": "Zynema Dataset Record",
+  "type": "object",
+  "required": ["asset_id", "kind", "path", "split", "scene_id", "rights"],
+  "properties": {
+    "asset_id": {"type": "string"},
+    "kind": {"enum": ["character_image", "video_frame", "video_clip", "character_voice", "music", "sound_effect"]},
+    "path": {"type": "string"},
+    "split": {"enum": ["train", "validation", "test"]},
+    "character_id": {"type": ["string", "null"]},
+    "character_profile_revision": {"type": "string"},
+    "environment_id": {"type": ["string", "null"]},
+    "scene_id": {"type": "string"},
+    "caption": {"type": "string"},
+    "transcript": {"type": "string"},
+    "state": {"type": "object"},
+    "rights": {"type": "string", "minLength": 1},
+    "metadata": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {"enum": ["character_image", "video_frame", "video_clip", "character_voice"]}
+        }
+      },
+      "then": {"required": ["character_id", "character_profile_revision"]}
+    }
+  ],
+  "additionalProperties": false
+}

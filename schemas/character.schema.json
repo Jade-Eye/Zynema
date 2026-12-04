@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zynema.local/schemas/character.schema.json",
+  "title": "Zynema Character Profile",
+  "type": "object",
+  "required": ["character_id", "name", "profile_revision", "profile_status", "visual_identity", "voice_identity"],
+  "properties": {
+    "character_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "profile_revision": {"type": "string", "minLength": 1},
+    "profile_status": {"enum": ["draft", "approved"]},
+    "draft_notes": {"type": "array", "items": {"type": "string"}},
+    "visual_identity": {
+      "type": "object",
+      "required": ["status", "identity_anchors", "reference_assets"],
+      "properties": {
+        "status": {"enum": ["draft", "approved"]},
+        "identity_anchors": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "reference_assets": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "body_structure": {"type": "string"},
+        "palette": {"type": "array", "items": {"type": "string"}},
+        "signature_details": {"type": "array", "items": {"type": "string"}},
+        "vibe": {"type": "string"},
+        "rendering_style": {"type": "string"},
+        "transformation_variants": {"type": "array", "items": {"$ref": "#/$defs/variant"}}
+      },
+      "additionalProperties": false
+    },
+    "voice_identity": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["pending", "draft", "approved"]},
+        "identity_anchors": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "reference_assets": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "language": {"type": "string"},
+        "accent": {"type": "string"},
+        "pitch_range": {"type": "string"},
+        "delivery_notes": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "approved"}}},
+          "then": {"required": ["identity_anchors", "reference_assets"]}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "state_controls": {
+      "type": "array",
+      "items": {"type": "string"},
+      "default": ["expression", "pose", "emotion", "clothing", "camera", "lighting"]
+    }
+  },
+  "$defs": {
+    "variant": {
+      "type": "object",
+      "required": ["variant_id", "description", "preserved_anchors"],
+      "properties": {
+        "variant_id": {"type": "string"},
+        "description": {"type": "string"},
+        "reference_assets": {"type": "array", "items": {"type": "string"}},
+        "preserved_anchors": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"profile_status": {"const": "approved"}}},
+      "then": {
+        "properties": {
+          "voice_identity": {"properties": {"status": {"enum": ["draft", "approved"]}}}
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

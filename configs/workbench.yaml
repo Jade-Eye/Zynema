@@ -1,0 +1,19 @@
+hardware:
+  detect_automatically: true
+  preferred_device: auto
+  vram_safety_reserve_gib: 1.0
+  allow_cpu_fallback: true
+  precision: auto
+  gradient_checkpointing: true
+
+storage:
+  datasets: datasets
+  experiments: experiments
+  runs: runs
+  artifacts: artifacts
+
+evaluation:
+  require_fixed_seed: true
+  require_held_out_test_split: true
+  save_inputs_and_outputs: true
+  human_review_required_for_acceptance: true
